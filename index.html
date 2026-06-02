@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hỏi Thế Gian Ai Chung Tình Được Bằng Tớ</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b, #2e1065);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    color: #f1f5f9;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+    z-index: 10;
+}
+
+h2 {
+    font-size: 28px;
+    color: #f472b6;
+    text-shadow: 0 0 15px rgba(244, 114, 182, 0.5);
+    margin-bottom: 30px;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+    height: 60px;
+    position: relative;
+}
+
+button {
+    padding: 12px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#yesBtn {
+    background: linear-gradient(90deg, #f472b6, #38bdf8);
+    color: white;
+    box-shadow: 0 5px 15px rgba(244, 114, 182, 0.4);
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 20px #38bdf8;
+}
+
+#noBtn {
+    background: #475569;
+    color: #cbd5e1;
+    position: absolute;
+    left: 240px; /* Vị trí ban đầu */
+}
+
+/* Hiệu ứng thả tim khi đồng ý */
+.heart-pop {
+    position: absolute;
+    color: #f472b6;
+    font-size: 24px;
+    animation: popUp 1s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes popUp {
+    0% { transform: translateY(0) scale(0); opacity: 1; }
+    100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="quizCard">
+    <h2>Cậu có yêu tớ không? 🥺💖</h2>
+    <div class="btn-group">
+        <button id="yesBtn" onclick="selectYes()">CÓ!!</button>
+        <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">KHÔNG</button>
+    </div>
+</div>
+
+<script>
+// Logic nút KHÔNG tự chạy trốn
+function moveNoButton() {
+    const noBtn = document.getElementById('noBtn');
+    
+    // Tính toán khoảng cách ngẫu nhiên trong màn hình
+    const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+    
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+    
+    // Chuyển nút Không ra khỏi khối cha thành absolute toàn màn hình
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+}
+
+// Logic khi bấm nút CÓ
+function selectYes() {
+    const card = document.getElementById('quizCard');
+    card.innerHTML = `
+        <h2 style="color: #38bdf8; text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);">
+            Tớ biết ngay mà! 🥰<br>Yêu cậu nhất trên đời! 💖
+        </h2>
+        <p style="color: #cbd5e1; font-size: 16px; margin-top: 15px;">Màn hình đang ngập tràn tình cảm của tớ dành cho cậu...</p>
+    `;
+
+    // Tạo hiệu ứng tim bay liên tục
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.className = "heart-pop";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }, 150);
+}
+</script>
+
+</body>
+</html>
+
